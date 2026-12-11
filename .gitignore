@@ -1,0 +1,19 @@
+# Visual Studio files
+.vs/
+Debug/
+Release/
+x64/
+x86/
+ipch/
+
+# Build files
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.idb
+*.pch
+
+# User-specific files
+*.suo
+*.user

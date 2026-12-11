@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="AssemblyPractice.vcxproj" Id="350d6437-ad99-48a0-8eda-5ffe93e0b61b">
+    <Platform Solution="Debug|x64" Project="Win32" />
+  </Project>
+</Solution>
