@@ -10,6 +10,8 @@ INCLUDE Irvine32.inc
 ; ============================================================
 
 PUBLIC DrawScreenFrame
+PUBLIC CenterWrite
+PUBLIC LeftWrite
 PUBLIC DrawLoadingScreen
 PUBLIC DrawMainMenu
 PUBLIC DrawInvalidChoice
@@ -36,12 +38,10 @@ menuTitle BYTE "MAIN MENU",0
 
 menu1 BYTE "[1]  Lost Items Menu",0
 menu2 BYTE "[2]  Found Items Menu",0
-menu3 BYTE "[3]  Match Lost and Found Items",0
-menu4 BYTE "[4]  Save Records",0
-menu5 BYTE "[5]  Load Records",0
-menu6 BYTE "[6]  Mark Item as Returned",0
-menu7 BYTE "[7]  Show Report",0
-menu8 BYTE "[8]  Exit",0
+menu3 BYTE "[3]  Save Records",0
+menu4 BYTE "[4]  Load Records",0
+menu5 BYTE "[5]  Show Report",0
+menu6 BYTE "[6]  Exit",0
 
 choicePrompt BYTE "Enter your choice: ",0
 
@@ -354,20 +354,12 @@ DrawMainMenu PROC STDCALL
     mov ebx, 14
     call LeftWrite
 
-    mov edx, OFFSET menu6
-    mov ebx, 15
-    call LeftWrite
-
-    mov edx, OFFSET menu7
-    mov ebx, 16
-    call LeftWrite
-
     ; Exit option.
     mov eax, 0Ch
     call SetTextColor
 
-    mov edx, OFFSET menu8
-    mov ebx, 17
+    mov edx, OFFSET menu6
+    mov ebx, 15
     call LeftWrite
 
     ; Input prompt.

@@ -4,8 +4,12 @@
     <MASM Include="..\Assembly Language\Main.asm" />
     <MASM Include="Auth.asm" />
     <MASM Include="ui.asm" />
+    <MASM Include="Storage.asm" />
+    <MASM Include="LostItem.asm" />
+    <MASM Include="FoundItems.asm" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Common.inc" />
+    <None Include=".gitignore" />
   </ItemGroup>
 </Project>

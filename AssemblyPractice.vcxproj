@@ -161,6 +161,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <MASM Include="..\Assembly Language\Main.asm" />
+    <MASM Include="FoundItems.asm" />
+    <MASM Include="LostItem.asm" />
+    <MASM Include="Storage.asm" />
     <MASM Include="ui.asm" />
   </ItemGroup>
   <ItemGroup>
@@ -169,6 +172,7 @@
     </MASM>
   </ItemGroup>
   <ItemGroup>
+    <None Include=".gitignore" />
     <None Include="Common.inc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

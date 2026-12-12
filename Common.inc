@@ -1,5 +1,6 @@
-; FindIt - Common Definitions
-; Shared by all 4 members
+; ============================================================
+; FINDIT - COMMON DEFINITIONS
+; ============================================================
 
 MAX_ITEMS = 100
 
@@ -16,9 +17,3 @@ Item STRUCT
     location     BYTE 30 DUP(0)
     status       DWORD ?
 Item ENDS
-
-; Shared data
-.data
-items       Item MAX_ITEMS DUP(<>)
-itemCount   DWORD 0
-nextItemID  DWORD 1
