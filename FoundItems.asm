@@ -458,10 +458,9 @@ copyEnd:
     ret
 
 CopyText ENDP
-
-
 ; ============================================================
-; 3. MATCH LOST AND FOUND ITEMS
+; 3. MATCH ALL LOST AND FOUND ITEMS
+; Original UI layout preserved
 ; ============================================================
 
 MatchItems PROC STDCALL USES eax ebx ecx edx esi edi
@@ -472,14 +471,6 @@ MatchItems PROC STDCALL USES eax ebx ecx edx esi edi
     LOCAL foundIndex:DWORD
     LOCAL matchFlag:DWORD
 
-    call DrawScreenFrame
-
-    mov eax, 0Eh
-    call SetTextColor
-    mov edx, OFFSET matchTitle
-    mov ebx, 5
-    call CenterWrite
-
     mov matchFlag, 0
     mov lostIndex, 0
 
@@ -489,13 +480,16 @@ matchLostLoop:
     cmp eax, itemCount
     jae matchFinished
 
-    ; Get current record.
+    ; Calculate LOST record address
+
     mov eax, lostIndex
     imul eax, SIZEOF Item
+
     mov esi, OFFSET items
     add esi, eax
 
-    ; Only LOST records are checked.
+    ; Only LOST records
+
     cmp [esi].Item.status, STATUS_LOST
     jne matchNextLost
 
@@ -508,48 +502,80 @@ matchFoundLoop:
     cmp eax, itemCount
     jae matchNextLost
 
-    ; Get current possible FOUND record.
+    ; Calculate FOUND record address
+
     mov eax, foundIndex
     imul eax, SIZEOF Item
+
     mov edi, OFFSET items
     add edi, eax
 
-    ; Ignore LOST and RETURNED records.
+    ; Only active FOUND records
+
     cmp [edi].Item.status, STATUS_FOUND
     jne matchNextFound
 
     mov foundPtr, edi
 
-    ; Compare names without considering uppercase/lowercase.
+    ; Compare item names (case-insensitive)
+
     mov esi, lostPtr
     add esi, 4
+
     mov edi, foundPtr
     add edi, 4
+
     call CompareText
+
     cmp eax, 1
     jne matchNextFound
 
-    ; Compare categories without considering uppercase/lowercase.
+    ; Compare categories (case-insensitive)
+
     mov esi, lostPtr
     add esi, 34
+
     mov edi, foundPtr
     add edi, 34
+
     call CompareText
+
     cmp eax, 1
     jne matchNextFound
 
-    ; A matching pair has been found.
+    ; ========================================================
+    ; MATCH FOUND - DISPLAY USING ORIGINAL UI
+    ; ========================================================
+
     mov matchFlag, 1
+
+    call DrawScreenFrame
+
+    ; Screen title
+
+    mov eax, 0Eh
+    call SetTextColor
+
+    mov edx, OFFSET matchTitle
+    mov ebx, 5
+    call CenterWrite
+
+    ; Match message
 
     mov eax, 0Ah
     call SetTextColor
+
     mov edx, OFFSET msgMatch
     mov ebx, 8
     call CenterWrite
 
-    ; Display the LOST record.
+    ; ========================================================
+    ; DISPLAY LOST ITEM
+    ; ========================================================
+
     mov eax, 0Eh
     call SetTextColor
+
     mov edx, OFFSET lostSection
     mov ebx, 10
     call LeftWrite
@@ -557,9 +583,13 @@ matchFoundLoop:
     mov esi, lostPtr
     call DisplayLostRecord
 
-    ; Display the matching FOUND record.
+    ; ========================================================
+    ; DISPLAY FOUND ITEM
+    ; ========================================================
+
     mov eax, 0Eh
     call SetTextColor
+
     mov edx, OFFSET foundSection
     mov ebx, 16
     call LeftWrite
@@ -567,30 +597,45 @@ matchFoundLoop:
     mov esi, foundPtr
     call DisplayFoundRecord
 
-    ; Stop after the first matching pair so later records
-    ; cannot overwrite the displayed result.
-    jmp matchFinished
+    ; Wait before showing another matching pair
+
+    call PauseScreen
 
 matchNextFound:
+
     inc foundIndex
     jmp matchFoundLoop
 
 matchNextLost:
+
     inc lostIndex
     jmp matchLostLoop
 
 matchFinished:
 
+    ; Show no-match message only if no pair was found
+
     cmp matchFlag, 1
     je matchDone
 
+    call DrawScreenFrame
+
+    mov eax, 0Eh
+    call SetTextColor
+
+    mov edx, OFFSET matchTitle
+    mov ebx, 5
+    call CenterWrite
+
     mov eax, 0Ch
     call SetTextColor
+
     mov edx, OFFSET msgNoMatch
     mov ebx, 12
     call CenterWrite
 
 matchDone:
+
     ret
 
 MatchItems ENDP
