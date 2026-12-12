@@ -17,3 +17,4 @@ ipch/
 # User-specific files
 *.suo
 *.user
+records.dat
